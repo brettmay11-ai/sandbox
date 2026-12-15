@@ -3,18 +3,18 @@
   html[data-portal-page="cleats-project"] #chatbot-btn{width:44px!important;height:44px!important;bottom:10px!important;right:10px!important}
   body:has(#cleat-editor :is(input,textarea):focus) #chatbot-btn{visibility:hidden}
 }
-#cleats-project{background:#10141e;color:white;padding:64px 0 90px;min-height:100vh}
-.cp-inner{width:min(1120px,92%);margin:auto;position:relative}
-.cp-banner{position:relative;overflow:hidden;background:#01092b;isolation:isolate}
+html[data-portal-page="cleats-project"] #cleats-project{background:linear-gradient(transparent 31%,#01072d44 55%,#01072d66),url(/cleats/scattered.webp) center 64px / 100% auto repeat-y #01072d;color:white;padding:64px 0 90px;min-height:100vh}
+.cp-inner{width:min(1040px,84%);margin:auto;position:relative}
+.cp-banner{position:relative;min-height:min(31vw,460px)}
 .cp-banner .cp-inner{padding:34px 0}
-.cp-art{position:absolute;right:max(2%,calc(50% - 580px));top:0;width:min(62%,780px);height:100%;object-fit:contain}
-@media(max-width:1140px) and (min-width:761px){.cp-art{width:56%}}
+#cleat-assignment,#cp-ideas{background:#080f28ed;padding:24px;border-radius:8px;align-self:start}
+.cp-banner h1,.cp-year{text-shadow:0 2px 12px #01072d}
+@media(max-width:1100px){.cp-inner{width:92%}}
 @media(max-width:760px){
-  .cp-art{display:block;position:static;width:96%;height:auto;margin:10px auto 0}
-  .cp-banner .cp-inner{padding:14px 0 22px;display:grid;grid-template-columns:1fr auto;align-items:center}
-  .cp-year{grid-column:1/-1}
-  .cp-banner .cp-inner h1{margin-bottom:0}
-  .cp-links{margin-top:12px}
+  .cp-banner .cp-inner{padding:14px 0 22px}
+  .cp-banner{background:linear-gradient(90deg,#01072d 0%,#01072dbb 34%,transparent 65%);min-height:46vw}
+  #cleat-assignment,#cp-ideas{padding:16px}
+  html[data-portal-page="cleats-project"] #cleats-project{background-size:auto,126% auto;background-position:center,left 64px}
 }
 .cp-year{font:bold 12px Arial}
 #cleats-project h1,#cleats-project h2{margin:0;font:74px/.94 CleatDisplay!important;letter-spacing:0;transform:none;text-transform:uppercase}
@@ -24,7 +24,7 @@
 .cp-links a,#cleat-editor button{padding:12px 16px;border-radius:6px;font:bold 14px Arial;color:white;background:#26344f}
 .cp-links a:first-child,#cleat-editor button[type=submit]{background:#caff43;color:#0b1730}
 .cp-links iconify-icon,#cp-ideas iconify-icon{font-size:19px}
-.cp-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:6%;padding-top:34px}
+.cp-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:3%;padding-top:12px}
 .cp-heading{justify-content:space-between;margin-bottom:18px}
 #cleats-project h2{font-size:36px!important}
 .cp-heading span,#cp-tip,#cleat-editor small{color:#c6d0e5;font-size:14px}
