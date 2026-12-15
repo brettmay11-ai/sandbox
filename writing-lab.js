@@ -122,10 +122,6 @@
         </div>
       </div>
     </div>
-    <details id="cleat-assignment" class="wl-card p-5 mb-6">
-      <summary class="cursor-pointer font-bold">My Cause My Cleats &nbsp; · &nbsp; <span id="cleat-state">Write my story</span></summary>
-      <div id="cleat-editor" class="mt-4"></div>
-    </details>
     <div id="wl-activities" class="wl-queue mb-6"></div>
     <div id="wl-workspace" class="wl-workspace grid lg:grid-cols-[1.45fr_.55fr] gap-6">
       <div class="wl-card">

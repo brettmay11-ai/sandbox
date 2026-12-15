@@ -15,7 +15,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['J
 </script>
 <script>
 (() => {
-  const pages = ['home', 'dashboard', 'profile', 'teams', 'matchups', 'stats', 'players', 'travel', 'math', 'writing', 'cities'];
+  const pages = ['home', 'dashboard', 'profile', 'teams', 'matchups', 'stats', 'players', 'travel', 'math', 'writing', 'cleats-project', 'cities'];
   const requested = window.location.pathname.replace(/^\/+|\/+$/g,'') || new URLSearchParams(window.location.search).get('page');
   document.documentElement.dataset.portalPage = pages.includes(requested) ? requested : 'home';
 })();
@@ -36,6 +36,7 @@ html[data-portal-page="stats"] body>#stats,
 html[data-portal-page="players"] body>#players,
 html[data-portal-page="travel"] body>#travel,
 html[data-portal-page="math"] body>#math,
+html[data-portal-page="cleats-project"] body>#cleats-project,
 html[data-portal-page="writing"] body>#writing,
 html[data-portal-page="cities"] body>#cities,
 html[data-portal-page="tcu"] body>#TCU{display:block}
@@ -420,6 +421,36 @@ select option{background:#111827;color:#fff}
   </div>
 </section>
 
+<link rel="stylesheet" href="/cleat-project.css">
+<section id="cleats-project">
+  <div class="cp-banner">
+    <div class="cp-art" aria-hidden="true"></div>
+    <div class="cp-inner">
+      <span class="cp-year">FWCD &nbsp; / &nbsp; FOURTH GRADE &nbsp; / &nbsp; 2026</span>
+      <h1>MY CAUSE.<br><em>MY CLEATS.</em></h1>
+      <div class="cp-links">
+        <a href="/cleats/FWCD-Cleats-2026.pdf?v=1" target="_blank"><iconify-icon icon="lucide:printer"></iconify-icon>Print worksheet</a>
+        <a href="/cleats/" target="_blank">Gallery <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+      </div>
+    </div>
+  </div>
+  <div class="cp-inner cp-layout">
+    <div id="cleat-assignment">
+      <div class="cp-heading"><h2>My story</h2><span id="cleat-state" aria-live="polite"></span></div>
+      <div id="cleat-editor">Loading your story…</div>
+    </div>
+    <aside id="cp-ideas">
+      <div class="cp-heading"><h2>Design ideas</h2><span id="cp-count"></span></div>
+      <div class="cp-preview">
+        <button type="button" aria-label="Previous design"><iconify-icon icon="lucide:chevron-left"></iconify-icon></button>
+        <img alt="" id="cp-shoe">
+        <button type="button" aria-label="Next design"><iconify-icon icon="lucide:chevron-right"></iconify-icon></button>
+      </div>
+      <div class="cp-heading"><a id="cp-example" target="_blank"></a><div id="cp-colors"></div></div>
+      <p id="cp-tip"></p>
+    </aside>
+  </div>
+</section>
 <section id="writing" class="py-24 px-4 md:px-6 section-reveal">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-12"><span class="text-[10px] font-mono text-brand-400 uppercase tracking-widest mb-2 block">Cross-Curricular</span><h2 class="text-3xl md:text-4xl font-bold tracking-tight">Writing Zone</h2></div>

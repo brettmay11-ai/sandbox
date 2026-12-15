@@ -216,7 +216,7 @@ async function handleAdminRefreshData(request, response, pathname) {
   return true;
 }
 const CLEAN_TEACHER_PAGES = new Set(['dashboard','students','progress','featured','coach','writing','cleats']);
-const CLEAN_STUDENT_PAGES = new Set(['dashboard','profile','teams','matchups','stats','players','travel','math','writing','cities']);
+const CLEAN_STUDENT_PAGES = new Set(['dashboard','profile','teams','matchups','stats','players','travel','math','writing','cleats-project','cities']);
 
 async function handleAdminSportsDataUsage(request,response,pathname) {
   if(pathname!=='/api/admin/sportsdata-usage')return false;

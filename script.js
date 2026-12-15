@@ -1,6 +1,6 @@
 /* Page navigation for the NFL classroom portal.
    Each page keeps the shared data engine in index.html, but only shows the selected classroom section. */
-const PORTAL_PAGES=[{id:'home',label:'Home'},{id:'dashboard',label:'My Dashboard'},{id:'profile',label:'Profile',hidden:true},{id:'teams',label:'Teams'},{id:'matchups',label:'Matchups'},{id:'stats',label:'Team Stats'},{id:'players',label:'Player Stats'},{id:'travel',label:'Travel'},{id:'math',label:'Math Lab'},{id:'writing',label:'Writing'},{id:'cities',label:'Cities & States'}];
+const PORTAL_PAGES=[{id:'home',label:'Home'},{id:'dashboard',label:'My Dashboard'},{id:'profile',label:'Profile',hidden:true},{id:'teams',label:'Teams'},{id:'matchups',label:'Matchups'},{id:'stats',label:'Team Stats'},{id:'players',label:'Player Stats'},{id:'travel',label:'Travel'},{id:'math',label:'Math Lab'},{id:'writing',label:'Writing'},{id:'cleats-project',label:'Cleats'},{id:'cities',label:'Cities & States'}];
 function portalPageUrl(id){return id==='home'?'/':`/${id}`}
 function getCurrentPortalPage(){const cleanPath=window.location.pathname.replace(/^\/+|\/+$/g,'');if(cleanPath==='')return 'home';if(PORTAL_PAGES.some(page=>page.id===cleanPath))return cleanPath;const requested=new URLSearchParams(window.location.search).get('page');return PORTAL_PAGES.some(page=>page.id===requested)?requested:'home'}
 function prepareDashboardSection(){const section=document.getElementById('facts');if(section){section.id='dashboard';section.className='py-24 px-4 md:px-6 section-reveal';section.innerHTML='<div class="max-w-6xl mx-auto py-24 text-center text-sm text-white/40">Loading your dashboard...</div>'}}
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   prepareDashboardSection();prepareEnhancedSections();prepareProfileSection();
   const id=getCurrentPortalPage();rewritePortalLinks();showCurrentPortalPage(id);buildPortalTopNavigation(id);refreshStudentWritingNotifications();addPageFooterNavigation(id);document.documentElement.classList.add('portal-ready');
   setTimeout(async()=>{
-    const byPage={home:['featured-game.js'],dashboard:['student-dashboard.js'],profile:['student-dashboard.js'],teams:['live-stats.js'],players:['live-stats.js'],math:['math-game.js','math-confirmations.js','math-cleanup.js'],writing:['writing-lab.js','cleat-writing.js','writing-confirmations.js'],cities:['cities-lab.js']};
+    const byPage={home:['featured-game.js'],dashboard:['student-dashboard.js'],profile:['student-dashboard.js'],teams:['live-stats.js'],players:['live-stats.js'],math:['math-game.js','math-confirmations.js','math-cleanup.js'],writing:['writing-lab.js','writing-confirmations.js'],'cleats-project':['cleat-writing.js'],cities:['cities-lab.js']};
     const common=['team-branding.js','auth-client.js','badge-collection.js','chatbot-enhanced.js'];
     for(const source of [...common,'data-experience.js',...(byPage[id]||[])]){
       try{

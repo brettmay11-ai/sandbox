@@ -8,21 +8,50 @@
     if(!res.ok)throw Error(data.error);
     return data;
   }
-  let loaded=false;
-  box.ontoggle=async()=>{
-    if(!box.open||loaded)return;
-    loaded=true;
+  import('/cleats/designs.js').then(({designs})=>{
+    const ideas=document.querySelector('#cp-ideas'),shoe=ideas.querySelector('img');
+    const tips=['Try wavy lines to show moving water.','Pick a word you want people to remember.','Draw one small symbol for each act of kindness.','Try lightning bolts to show energy.','Use two shades of blue and one bright accent.','What colors make you think of your team?','Repeat a heart in three sizes.','Make your message stand out against a dark color.'];
+    let index=0;
+    function show(i){
+      index=(i+designs.length)%designs.length;
+      const d=designs[index],link=ideas.querySelector('a');
+      shoe.src='/cleats/look'+d.i+'-0.webp';
+      shoe.alt=d.word+' cleat for '+d.cause;
+      link.href='/cleats/#'+d.id;
+      link.textContent=d.cause+' ↗';
+      document.querySelector('#cp-count').textContent=(index+1)+' / '+designs.length;
+      document.querySelector('#cp-tip').textContent=tips[index];
+      const colors=document.querySelector('#cp-colors');
+      colors.replaceChildren();
+      shoe.style.filter='';
+      for(const j of [0,1,2]){
+        const b=document.createElement('button');
+        b.style.background='linear-gradient(135deg,'+d.a+' 50%,'+d.b+' 50%)';
+        b.style.filter='hue-rotate('+j*120+'deg)';
+        b.title=['Original colors','Try a new palette','Try another palette'][j];
+        b.setAttribute('aria-label',b.title);
+        b.setAttribute('aria-pressed',String(j===0));
+        b.onclick=()=>{
+          shoe.style.filter='hue-rotate('+j*120+'deg)';
+          for(const item of colors.children)item.setAttribute('aria-pressed',String(item===b));
+        };
+        colors.append(b);
+      }
+    }
+    const [prev,next]=ideas.querySelectorAll('.cp-preview button');
+    prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);show(0);
+  }).catch(()=>document.querySelector('#cp-ideas').hidden=true);
+  async function load(){
     editor.textContent='Loading your story…';
     try{
       const data=await story();
       editor.innerHTML=`<form style="display:grid;gap:16px">
       <div>Write this code on your worksheet <strong style="color:#caff43;font: bold 20px monospace"></strong></div>
-      <div><a style="text-decoration:underline" href="/cleats/FWCD-Cleats-2026.pdf?v=1" target="_blank">Print worksheet</a> &nbsp; · &nbsp; <a style="text-decoration:underline" href="/cleats/" target="_blank">See sample designs</a></div>
       <label>My cause<input name="cause" maxlength="80" required></label>
       <label>Why did you choose this cause? How do the colors or pictures on your cleat tell its story?
       <textarea name="story" rows="5" maxlength="1500" required></textarea></label>
       <small>Leave out names and contact details. Your story goes to the project organizer for review.</small>
-      <div><button type="button" class="wl-btn px-4 py-3">Save draft</button> <button class="wl-btn wl-btn-submit px-4 py-3">Submit story</button></div>
+      <div><button type="button">Save draft</button> <button type="submit">Submit story</button></div>
       <output role="status"></output></form>`;
       const form=editor.querySelector('form'),{cause,story:words}=form.elements,out=form.querySelector('output');
       editor.querySelector('strong').textContent=data.code;
@@ -46,7 +75,14 @@
       }
       form.querySelector('button').onclick=()=>save(false);
       form.onsubmit=e=>{e.preventDefault();save(true)};
-    }catch(e){loaded=false;editor.textContent=e.message+' Close and reopen to retry.'}
-  };
+    }catch(e){
+      editor.textContent=e.message+' ';
+      const retry=document.createElement('button');
+      retry.textContent='Try again';retry.onclick=load;editor.append(retry);
+    }
+  }
+  load();
+  const active=document.querySelector('nav a[aria-current="page"]');
+  if(active)new ResizeObserver(()=>active.scrollIntoView({block:'nearest',inline:'center'})).observe(active.parentElement.parentElement);
 })();
 

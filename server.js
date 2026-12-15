@@ -36,7 +36,7 @@ const CLASS_SEEDS = [
   { slug:'bolger', name:'Bolger Class', targetStudentCount:20 },
   { slug:'mccullough', name:'McCullough Class', targetStudentCount:19 }
 ];
-const CLEAN_STUDENT_PAGES = new Set(['dashboard','profile','teams','matchups','stats','players','travel','math','writing','cities']);
+const CLEAN_STUDENT_PAGES = new Set(['dashboard','profile','teams','matchups','stats','players','travel','math','writing','cleats-project','cities']);
 const CLEAN_TEACHER_PAGES = new Set(['dashboard','students','progress','featured','coach','writing','cleats']);
 const TEACHER_ASSETS = new Set(['team-branding.js','teacher-navigation.js','teacher-featured-game.js','teacher-coach-settings.js','teacher-analytics.js','teacher-writing.js','teacher-teks.js','visual-system.css']);
 
@@ -49,7 +49,7 @@ function isTeacherLike(user) { return user && (user.role === 'teacher' || user.r
 function isSuperAdmin(user) { return user && user.role === 'super_admin'; }
 function safeText(value, max = 80) { return String(value || '').trim().replace(/\s+/g, ' ').slice(0, max); }
 function studentPagePath(page = 'dashboard') {
-  const allowed = new Set(['home', 'dashboard', 'profile', 'teams', 'matchups', 'stats', 'players', 'travel', 'math', 'writing', 'cities', 'tcu']);
+  const allowed = new Set(['home', 'dashboard', 'profile', 'teams', 'matchups', 'stats', 'players', 'travel', 'math', 'writing', 'cleats-project', 'cities', 'tcu']);
   const safePage = allowed.has(String(page || '').toLowerCase()) ? String(page).toLowerCase() : 'dashboard';
   return safePage === 'home' ? '/' : `/${safePage}`;
 }
