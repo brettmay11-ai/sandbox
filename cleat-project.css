@@ -3,29 +3,30 @@
   html[data-portal-page="cleats-project"] #chatbot-btn{width:44px!important;height:44px!important;bottom:10px!important;right:10px!important}
   body:has(#cleat-editor :is(input,textarea):focus) #chatbot-btn{visibility:hidden}
 }
-html[data-portal-page="cleats-project"] #cleats-project{background:linear-gradient(transparent 31%,#01072d44 55%,#01072d66),url(/cleats/scattered.webp) center 64px / 100% auto repeat-y #01072d;color:white;padding:64px 0 90px;min-height:100vh}
+html[data-portal-page="cleats-project"] #cleats-project{background:linear-gradient(#01072440,#01072480),url(/cleats/scattered.webp) center 64px / 100% auto repeat-y #01072d;color:white;padding:64px 0 56px;min-height:100vh}
 .cp-inner{width:min(1040px,84%);margin:auto;position:relative}
-.cp-banner{position:relative;min-height:min(31vw,460px)}
-.cp-banner .cp-inner{padding:34px 0}
-#cleat-assignment,#cp-ideas{background:#080f28ed;padding:24px;border-radius:8px;align-self:start}
+.cp-banner .cp-inner{padding:16px 0}
+#cleat-assignment,#cp-ideas{min-width:0;padding:22px}
+#cp-ideas{border-left:1px solid #ffffff24}
+#cleat-editor output:empty{display:none}
 .cp-banner h1,.cp-year{text-shadow:0 2px 12px #01072d}
 @media(max-width:1100px){.cp-inner{width:92%}}
 @media(max-width:760px){
   .cp-banner .cp-inner{padding:14px 0 22px}
-  .cp-banner{background:linear-gradient(90deg,#01072d 0%,#01072dbb 34%,transparent 65%);min-height:46vw}
+  .cp-banner{background:linear-gradient(90deg,#01072d 0%,#01072dbb 34%,transparent 65%)}
   #cleat-assignment,#cp-ideas{padding:16px}
   html[data-portal-page="cleats-project"] #cleats-project{background-size:auto,126% auto;background-position:center,left 64px}
 }
 .cp-year{font:bold 12px Arial}
 #cleats-project h1,#cleats-project h2{margin:0;font:74px/.94 CleatDisplay!important;letter-spacing:0;transform:none;text-transform:uppercase}
-#cleats-project h1{margin:14px 0 22px}
+#cleats-project h1{margin:6px 0 10px;font-size:62px!important}
 .cp-banner em{font-style:normal;color:#caff43}
 .cp-links,.cp-heading,#cp-colors,.cp-preview,.cp-links a{display:flex;align-items:center;gap:10px}
 .cp-links a,#cleat-editor button{padding:12px 16px;border-radius:6px;font:bold 14px Arial;color:white;background:#26344f}
 .cp-links a:first-child,#cleat-editor button[type=submit]{background:#caff43;color:#0b1730}
 .cp-links iconify-icon,#cp-ideas iconify-icon{font-size:19px}
-.cp-layout{display:grid;grid-template-columns:1.45fr 1fr;gap:3%;padding-top:12px}
-.cp-heading{justify-content:space-between;margin-bottom:18px}
+.cp-layout{display:grid;grid-template-columns:1.45fr 1fr;background:#080f28f2;border-radius:8px}
+.cp-heading{justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
 #cleats-project h2{font-size:36px!important}
 .cp-heading span,#cp-tip,#cleat-editor small{color:#c6d0e5;font-size:14px}
 #cleat-editor form>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 15px;background:#202b41;border-radius:6px}
@@ -37,6 +38,6 @@ html[data-portal-page="cleats-project"] #cleats-project{background:linear-gradie
 #cp-colors [aria-pressed=true]{outline:2px solid white;outline-offset:2px}
 #cp-example{font-weight:bold}
 #cleats-project button:hover,.cp-links a:hover{filter:brightness(1.17)}
-@media(max-width:850px){.cp-layout{grid-template-columns:1fr;gap:32px}#cp-ideas{grid-row:1}.cp-preview{max-width:450px;margin:0 auto 14px}#cleats-project h1{font-size:56px!important}}
-@media(max-width:580px){.cp-banner .cp-inner{padding:23px 0}.cp-year{font-size:10px}#cleats-project h1{font-size:45px!important}.cp-links a{padding:11px;font-size:13px}.cp-layout{padding-top:22px}.cp-heading{margin-bottom:12px}#cleats-project h2{font-size:30px!important}.cp-preview{max-width:340px}}
+@media(max-width:850px){.cp-layout{grid-template-columns:1fr}#cp-ideas{grid-row:1;border-left:0;border-bottom:1px solid #ffffff24}.cp-preview{max-width:450px;margin:0 auto 14px}#cleats-project h1{font-size:56px!important}}
+@media(max-width:580px){.cp-banner .cp-inner{padding:16px 0}.cp-year{font-size:10px}#cleats-project h1{font-size:45px!important}.cp-links a{padding:11px;font-size:13px}.cp-heading{margin-bottom:12px}#cleats-project h2{font-size:30px!important}.cp-preview{max-width:340px}}
 

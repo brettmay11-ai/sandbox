@@ -45,7 +45,7 @@
     editor.textContent='Loading your story…';
     try{
       const data=await story();
-      editor.innerHTML=`<form style="display:grid;gap:16px">
+      editor.innerHTML=`<form style="display:grid;gap:12px">
       <div>Write this code on your worksheet <strong style="color:#caff43;font: bold 20px monospace"></strong></div>
       <label>My cause<input name="cause" maxlength="80" required></label>
       <label>Why did you choose this cause? How do the colors or pictures on your cleat tell its story?
