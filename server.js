@@ -25,6 +25,8 @@ const mimeTypes = {
   '.svg':'image/svg+xml',
   '.ico':'image/x-icon',
   '.pdf':'application/pdf',
+  '.ttf':'font/ttf',
+  '.webp':'image/webp',
   '.glb':'model/gltf-binary',
   '.gltf':'model/gltf+json'
 };
@@ -92,6 +94,14 @@ async function initDatabase() {
     ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
     ALTER TABLE users ADD CONSTRAINT users_role_check CHECK(role IN('super_admin','teacher','student'));
     ALTER TABLE users ADD COLUMN IF NOT EXISTS class_id BIGINT;
+    CREATE TABLE IF NOT EXISTS cleat_stories_2026 (
+      student_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      code TEXT UNIQUE NOT NULL,
+      cause TEXT NOT NULL DEFAULT '',
+      story TEXT NOT NULL DEFAULT '',
+      submitted_at TIMESTAMPTZ,
+      drawing TEXT
+    );
     ALTER TABLE users ADD COLUMN IF NOT EXISTS nickname VARCHAR(40);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS jersey_number VARCHAR(2);
     ALTER TABLE users ADD COLUMN IF NOT EXISTS favorite_position VARCHAR(24);
@@ -394,6 +404,9 @@ async function handleAdminApi(request, response, pathname, user) {
 }
 
 async function handleApi(request, response, pathname, user) {
+  if (pathname === '/api/cleats/story' || pathname === '/api/cleats/review') {
+    return require('./cleats-api')({request,response,pathname,user,pool,sendJson,readJson});
+  }
   if (await handleAdminApi(request, response, pathname, user)) return;
 
   if (pathname === '/api/login' && request.method === 'POST') {
@@ -604,6 +617,8 @@ async function route(request, response) {
     const pathname = decodeURIComponent(new URL(request.url, `http://${request.headers.host || 'localhost'}`).pathname);
     const user = await getUser(request);
     if (pathname.startsWith('/api/')) return await handleApi(request, response, pathname, user);
+    if (pathname === '/cleats') return redirect(response, '/cleats/');
+    if (pathname === '/cleats/') return serveFile(response, 'cleats/gallery.html');
     if (pathname === '/login' || pathname === '/login.html') return user ? redirect(response, redirectPathFor(user)) : serveFile(response, 'login.html');
     if (pathname === '/admin' || pathname === '/admin.html') return !user ? redirect(response, '/login') : !isSuperAdmin(user) ? redirect(response, redirectPathFor(user)) : serveFile(response, 'admin.html');
     if (pathname === '/teacher' || pathname === '/teacher.html') return !user ? redirect(response, '/login') : !isTeacherLike(user) ? redirect(response, redirectPathFor(user)) : serveFile(response, 'teacher.html');

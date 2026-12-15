@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   prepareDashboardSection();prepareEnhancedSections();prepareProfileSection();
   const id=getCurrentPortalPage();rewritePortalLinks();showCurrentPortalPage(id);buildPortalTopNavigation(id);refreshStudentWritingNotifications();addPageFooterNavigation(id);document.documentElement.classList.add('portal-ready');
   setTimeout(async()=>{
-    const byPage={home:['featured-game.js'],dashboard:['student-dashboard.js'],profile:['student-dashboard.js'],teams:['live-stats.js'],players:['live-stats.js'],math:['math-game.js','math-confirmations.js','math-cleanup.js'],writing:['writing-lab.js','writing-confirmations.js'],cities:['cities-lab.js']};
+    const byPage={home:['featured-game.js'],dashboard:['student-dashboard.js'],profile:['student-dashboard.js'],teams:['live-stats.js'],players:['live-stats.js'],math:['math-game.js','math-confirmations.js','math-cleanup.js'],writing:['writing-lab.js','cleat-writing.js','writing-confirmations.js'],cities:['cities-lab.js']};
     const common=['team-branding.js','auth-client.js','badge-collection.js','chatbot-enhanced.js'];
     for(const source of [...common,'data-experience.js',...(byPage[id]||[])]){
       try{
