@@ -5,15 +5,17 @@
 }
 #cleats-project{background:#10141e;color:white;padding:64px 0 90px;min-height:100vh}
 .cp-inner{width:min(1120px,92%);margin:auto;position:relative}
-.cp-banner{position:relative;overflow:hidden;background:#111e48;isolation:isolate}
+.cp-banner{position:relative;overflow:hidden;background:#01092b;isolation:isolate}
 .cp-banner .cp-inner{padding:34px 0}
-.cp-art{position:absolute;inset:0;z-index:-1;background:
-linear-gradient(106deg,#0b1332 28%,transparent 51%),
-url(/cleats/look0-1.webp) 61% 48% / 40% auto no-repeat,
-url(/cleats/look3-0.webp) 98% 2% / 27% auto no-repeat,
-url(/cleats/look1-0.webp) 92% 108% / 27% auto no-repeat,
-url(/cleats/look2-0.webp) 32% -8% / 24% auto no-repeat,
-repeating-linear-gradient(116deg,#ffffff09 0 1px,transparent 1px 8px),#184ad2}
+.cp-art{position:absolute;right:max(2%,calc(50% - 580px));top:0;width:min(62%,780px);height:100%;object-fit:contain}
+@media(max-width:1140px) and (min-width:761px){.cp-art{width:56%}}
+@media(max-width:760px){
+  .cp-art{display:block;position:static;width:96%;height:auto;margin:10px auto 0}
+  .cp-banner .cp-inner{padding:14px 0 22px;display:grid;grid-template-columns:1fr auto;align-items:center}
+  .cp-year{grid-column:1/-1}
+  .cp-banner .cp-inner h1{margin-bottom:0}
+  .cp-links{margin-top:12px}
+}
 .cp-year{font:bold 12px Arial}
 #cleats-project h1,#cleats-project h2{margin:0;font:74px/.94 CleatDisplay!important;letter-spacing:0;transform:none;text-transform:uppercase}
 #cleats-project h1{margin:14px 0 22px}
@@ -35,6 +37,6 @@ repeating-linear-gradient(116deg,#ffffff09 0 1px,transparent 1px 8px),#184ad2}
 #cp-colors [aria-pressed=true]{outline:2px solid white;outline-offset:2px}
 #cp-example{font-weight:bold}
 #cleats-project button:hover,.cp-links a:hover{filter:brightness(1.17)}
-@media(max-width:850px){.cp-layout{grid-template-columns:1fr;gap:32px}#cp-ideas{grid-row:1}.cp-preview{max-width:450px;margin:0 auto 14px}#cleats-project h1{font-size:56px!important}.cp-art{left:10%;right:-20%}}
-@media(max-width:580px){.cp-banner .cp-inner{padding:23px 0}.cp-art{left:8%;right:-32%;background-position:center,69% 34%,91% -5%,86% 90%,45% 2%,center,center;background-size:cover,58% auto,36% auto,36% auto,32% auto,auto,auto}.cp-year{font-size:10px}#cleats-project h1{font-size:45px!important}.cp-links a{padding:11px;font-size:13px}.cp-layout{padding-top:22px}.cp-heading{margin-bottom:12px}#cleats-project h2{font-size:30px!important}.cp-preview{max-width:340px}}
+@media(max-width:850px){.cp-layout{grid-template-columns:1fr;gap:32px}#cp-ideas{grid-row:1}.cp-preview{max-width:450px;margin:0 auto 14px}#cleats-project h1{font-size:56px!important}}
+@media(max-width:580px){.cp-banner .cp-inner{padding:23px 0}.cp-year{font-size:10px}#cleats-project h1{font-size:45px!important}.cp-links a{padding:11px;font-size:13px}.cp-layout{padding-top:22px}.cp-heading{margin-bottom:12px}#cleats-project h2{font-size:30px!important}.cp-preview{max-width:340px}}
 
