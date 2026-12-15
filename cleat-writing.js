@@ -17,7 +17,7 @@
       const data=await story();
       editor.innerHTML=`<form style="display:grid;gap:16px">
       <div>Write this code on your worksheet <strong style="color:#caff43;font: bold 20px monospace"></strong></div>
-      <div><a style="text-decoration:underline" href="/cleats/FWCD-Cleats-2026.pdf" target="_blank">Print worksheet</a> &nbsp; · &nbsp; <a style="text-decoration:underline" href="/cleats/" target="_blank">See sample designs</a></div>
+      <div><a style="text-decoration:underline" href="/cleats/FWCD-Cleats-2026.pdf?v=1" target="_blank">Print worksheet</a> &nbsp; · &nbsp; <a style="text-decoration:underline" href="/cleats/" target="_blank">See sample designs</a></div>
       <label>My cause<input name="cause" maxlength="80" required></label>
       <label>Why did you choose this cause? How do the colors or pictures on your cleat tell its story?
       <textarea name="story" rows="5" maxlength="1500" required></textarea></label>
