@@ -7,7 +7,23 @@ const card=d=>`<a class=card href="#${d.id}"><div style="--t:${d.b}">${badge(d)}
 const filters={q:'',room:'',team:'',cause:''}
 let feature=0,scroll=0,viewer,loading,stage=document.createElement('div')
 stage.className='stage'
-$('#about').onclick=()=>$('dialog').showModal()
+const menu=$('#menu')
+function toggleMenu(open){
+ menu.setAttribute('aria-expanded',open)
+ menu.innerHTML=icon(open?'x':'menu')
+ icons()
+}
+menu.onclick=()=>toggleMenu(menu.ariaExpanded!=='true')
+document.addEventListener('click',e=>{
+ if(menu.ariaExpanded==='true'&&!menu.contains(e.target)&&!e.composedPath().includes(menu))toggleMenu(false)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menu.ariaExpanded==='true'){toggleMenu(false);menu.focus()}
+})
+$('#about').onclick=()=>{
+ if(menu.ariaExpanded==='true'){toggleMenu(false);menu.focus()}
+ $('dialog').showModal()
+}
 function gallery(){
  main.innerHTML=`<section class=hero><article><div class=kicker>FORT WORTH COUNTRY DAY &nbsp; / &nbsp; 2026</div><h1>MY CAUSE.<br><em>MY CLEATS.</em></h1><p>Fourth graders share the causes they care about, one cleat at a time.</p><a class=cta href="#collection">Find a student ${icon('search')}</a><div class=feature></div></article></section>
  <section class=wrap id=collection><div class=tools><div class=heading><h2>Student gallery</h2><span role=status id=count></span></div><label>${icon('search')}<input aria-label="Search students, classes, teams or causes" placeholder="Search the gallery" type=search></label>
@@ -132,10 +148,12 @@ function route(){
  const d=designs.find(x=>location.hash==='#'+x.id)
  if(d&&$('#collection'))scroll=scrollY
  if(viewer)viewer.controls.autoRotate=false
- $('#home').className=d?'':'active'
+ const browsing=d||location.hash==='#collection'
+ $('#home').toggleAttribute('data-active',!browsing)
+ $('#browse').toggleAttribute('data-active',!!browsing)
  if(d)profile(d);else if(!$('#collection'))gallery()
  document.title=(d?d.name+' · '+d.cause:'My Cause My Cleats')+' | FWCD'
  if(location.hash==='#collection')$('.tools input').focus({preventScroll:true})
- scrollTo(0,d?0:location.hash==='#collection'?$('#collection').offsetTop:scroll)
+ scrollTo(0,d||location.hash==='#showcase'?0:location.hash==='#collection'?$('#collection').offsetTop:scroll)
 }
 history.scrollRestoration='manual';onhashchange=route;route()
