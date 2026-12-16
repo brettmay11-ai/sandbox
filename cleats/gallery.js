@@ -111,9 +111,10 @@ async function saveKeepsake(d){
      else lines[lines.length-1]+=' '+word
    }
    canvas.height=Math.max(1500,1270+lines.length*62)
-   g.fillStyle='#0b1734'
+   const theme=getComputedStyle(document.documentElement)
+   g.fillStyle=theme.getPropertyValue('--blue')
    g.fillRect(0,0,1200,canvas.height)
-   g.fillStyle=d.b
+   g.fillStyle=theme.getPropertyValue('--red')
    g.fillRect(0,0,1200,16)
    g.fillStyle='#fff'
    g.font='64px Display'
@@ -130,9 +131,11 @@ async function saveKeepsake(d){
    g.fillStyle='#fff'
    g.font='112px Display'
    g.fillText(d.name.toUpperCase(),80,950,1030)
-   g.fillStyle='#caff43'
+   g.fillStyle=theme.getPropertyValue('--red')
    g.font='bold 46px Arial'
-   g.fillText(d.cause,80,1020,1040)
+   g.fillRect(80,974,Math.min(1080,g.measureText(d.cause).width+48),64)
+   g.fillStyle='#fff'
+   g.fillText(d.cause,100,1020,1040)
    g.fillStyle='#fff'
    g.font='46px Georgia'
    lines.forEach((line,i)=>g.fillText(line,80,1120+i*62,1040))
