@@ -40,6 +40,7 @@ function gallery(){
    icons()
  }
  $('.feature a').replaceWith(caption)
+
  }
  function list(){
  const query=filters.q.trim().toLowerCase()
@@ -144,16 +145,39 @@ async function saveKeepsake(d){
  }catch{btn.textContent='Try saving again'}
  finally{btn.disabled=false}
 }
+function studentNav(d){
+ const group=designs.filter(x=>['room','team','cause'].every(k=>!filters[k]||filters[k]===x[k]))
+ const students=group.includes(d)?group:designs
+ if(students.length<2)return
+ const index=students.indexOf(d)
+ const bar=document.createElement('div')
+ bar.className='student-nav'
+ const back=$('.back')
+ back.before(bar)
+ bar.append(back)
+ bar.insertAdjacentHTML('beforeend',`
+   <button id="previous-design" aria-label="Previous student">${icon('chevron-left')} Previous</button>
+   <span>${index+1} / ${students.length}</span>
+   <button id="next-design" aria-label="Next student">Next ${icon('chevron-right')}</button>`)
+ function move(step){
+   const next=students[(index+step+students.length)%students.length]
+   history.replaceState(null,'','#'+next.id)
+   route()
+   $(step>0?'#next-design':'#previous-design').focus({preventScroll:true})
+ }
+ $('#previous-design').onclick=()=>move(-1)
+ $('#next-design').onclick=()=>move(1)
+ icons()
+}
 function route(){
  const d=designs.find(x=>location.hash==='#'+x.id)
  if(d&&$('#collection'))scroll=scrollY
  if(viewer)viewer.controls.autoRotate=false
- const browsing=d||location.hash==='#collection'
- $('#home').toggleAttribute('data-active',!browsing)
- $('#browse').toggleAttribute('data-active',!!browsing)
- if(d)profile(d);else if(!$('#collection'))gallery()
+ $('#browse').toggleAttribute('data-active',!!d||location.hash==='#collection')
+ if(d){profile(d);studentNav(d)}
+ else if(!$('#collection'))gallery()
  document.title=(d?d.name+' · '+d.cause:'My Cause My Cleats')+' | FWCD'
  if(location.hash==='#collection')$('.tools input').focus({preventScroll:true})
- scrollTo(0,d||location.hash==='#showcase'?0:location.hash==='#collection'?$('#collection').offsetTop:scroll)
+ scrollTo(0,d||location.hash==='#top'?0:location.hash==='#collection'?$('#collection').offsetTop:scroll)
 }
 history.scrollRestoration='manual';onhashchange=route;route()
