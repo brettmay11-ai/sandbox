@@ -9,3 +9,41 @@ h1{font-size:96px;line-height:.9;margin:20px 0}em{font-style:normal;color:#caff4
 @media(max-width:1050px){.tools{flex-wrap:wrap}.tools h2{width:100%}.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:76px}.feature{width:52%}.feature b{left:0}.profile{grid-template-columns:1.3fr 1fr}.bio h1{font-size:56px}}
 @media(max-width:760px){nav{gap:7px;height:60px;font-size:13px}.brand{font-size:20px}.brand svg{width:22px}#home{display:none}.hero:before{clip-path:polygon(100% 20%,100% 100%,0 100%,0 72%)}article{padding:29px 0 0}h1{font-size:62px;margin:16px 0}article p{font-size:15px;margin-bottom:14px}.cta{padding:12px 16px;font-size:14px}.feature{position:relative;width:100%;height:275px}.feature a>img{height:81%}.feature b,aside{bottom:14px;font-size:12px}.feature b{gap:6px}.tools{margin:26px 0 18px;gap:8px}.tools label{width:100%}input{width:90%}select{flex:1;width:0;padding:0 4px;font-size:13px}.grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}.card .logo{width:24px;height:24px;left:7px;top:4px}.card div{aspect-ratio:1.2}.card strong{font-size:17px;margin-top:10px}.card svg{margin-top:10px;width:16px}small{font-size:13px}h2{font-size:34px}.profile{display:block}.modes button{font-size:13px;padding:0 8px;gap:4px}.modes{gap:5px}.bio{margin-top:24px}.media{aspect-ratio:1.1}.media aside{bottom:7px}.bio p{font-size:19px}.back{margin:20px 0}.kicker{font-size:12px}}
 
+/* Public exhibition */
+[hidden]{display:none!important}
+.hero{background:#091534 url(/assets/login-stadium.png) center 56% / cover}
+.hero:before{clip-path:none;background:linear-gradient(90deg,#04102af7,#071838bc 38%,#101e4230 85%),linear-gradient(transparent 46%,#04102af7)}
+article p{max-width:min(370px,40%)}
+.feature a>img{height:79%;transform:rotate(-11deg) scale(1.12)}
+.feature b{left:6%;right:100px;bottom:18px;line-height:1.4}
+.feature span{opacity:1}
+.feature q{display:block;font:italic 17px/1.35 Georgia;margin-top:3px}
+.feature .logo{width:42px;height:42px}
+.heading{margin-right:auto}
+#count,#clear,.classroom,.original{font-size:14px;color:#51617b}
+#clear,.original{color:#154cbb;text-decoration:underline}
+.tools{flex-wrap:wrap}
+.tools label:focus-within{outline:2px solid #1752d4}
+.tools input{outline:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{height:46px}
+.original{margin-top:18px}
+.bio h1{margin-bottom:10px}
+.bio h3{margin-bottom:0}
+.bio p{margin-top:12px}
+.card:hover strong{color:#1553ca}
+@media(max-width:1050px){.heading{width:100%}.feature b{left:0}.feature q{font-size:15px}}
+@media(max-width:760px){
+ .hero:before{background:linear-gradient(#04102ad9,#07183899 43%,#101e4240 62%,#04102afb 94%)}
+ article p{max-width:350px}
+ .feature{height:318px}
+ .feature a>img{height:68%}
+ .feature b{right:0;bottom:auto;top:67%;align-items:start}
+ .feature span{padding-right:90px;line-height:18px}
+ .feature .logo{width:29px;height:29px}
+ .feature q{margin:0 -90px 0 -35px;padding-top:18px;font-size:15px}
+ .feature aside{bottom:auto;top:65%;gap:4px}
+ .tools label{min-width:0}
+ .tools input{font-size:16px;min-width:0}
+ .actions button{padding:0 10px;font-size:14px;gap:5px}
+}
